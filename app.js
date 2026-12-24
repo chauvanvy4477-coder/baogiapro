@@ -971,11 +971,20 @@ function renderProPaymentBox() {
         </span>
       </div>
       ${
-        cfg.zaloPhone
-          ? `<div style="margin-top:10px; font-size:0.82rem;">Gửi biên lai qua Zalo: <strong class="mono">${escapeHtml(cfg.zaloPhone)}</strong></div>`
-          : cfg.supportEmail
-            ? `<div style="margin-top:10px; font-size:0.82rem;">Gửi biên lai qua Email: <strong>${escapeHtml(cfg.supportEmail)}</strong></div>`
-            : ""
+        cfg.zaloPhone || cfg.supportEmail
+          ? `<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-strong); font-size:0.81rem; text-align:left; line-height:1.55;">
+              <div style="font-weight:600; margin-bottom:2px;">Gửi biên lai để nhận mã kích hoạt Pro:</div>
+              ${cfg.zaloPhone ? `<div>Zalo: <strong class="mono">${escapeHtml(cfg.zaloPhone)}</strong></div>` : ""}
+              ${
+                cfg.supportEmail
+                  ? `<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:2px;">
+                      <span>Email: <a href="mailto:${escapeHtml(cfg.supportEmail)}?subject=${encodeURIComponent("Kich hoat BaoGiaPro - " + currentOrderCode)}"><strong>${escapeHtml(cfg.supportEmail)}</strong></a></span>
+                      <button type="button" class="btn btn-xs" data-copy="${escapeHtml(cfg.supportEmail)}">Copy</button>
+                    </div>`
+                  : ""
+              }
+            </div>`
+          : ""
       }
     `;
   } else {
