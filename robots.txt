@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chauvanvy4477-coder.github.io/baogiapro/sitemap.xml
