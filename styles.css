@@ -1562,15 +1562,18 @@ a:hover {
 }
 
 .price-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  display: block;
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.5;
 }
 
 .check-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
   color: var(--accent);
   font-weight: 700;
-  flex-shrink: 0;
 }
 
 .faq-grid {

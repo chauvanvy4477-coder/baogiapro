@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Giá Bán &amp; Lợi Nhuận Thực Tế (Shop Online &amp; Freelancer) — BáoGiáPro</title>
+  <meta name="description" content="Công cụ miễn phí tính lợi nhuận ròng, biên lợi nhuận thực tế sau phí sàn/ship/ads cho Shop Online và tính đơn giá giờ chuẩn cho Freelancer Việt Nam." />
+  <meta property="og:title" content="Tính Giá Bán &amp; Lợi Nhuận Thực Tế — BáoGiáPro" />
+  <meta property="og:description" content="Tránh bán lỗ khi bán hàng Shopee/TikTok/Zalo và định giá dự án Freelancer chính xác ngay trên trình duyệt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chauvanvy4477-coder.github.io/baogiapro/tinh-gia-ban-loi-nhuan.html" />
+  <meta property="og:image" content="https://chauvanvy4477-coder.github.io/baogiapro/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://chauvanvy4477-coder.github.io/baogiapro/tinh-gia-ban-loi-nhuan.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230F766E'/%3E%3Cpath d='M10 9h16v18H10z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14 14h8M14 18h8M14 22h5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Công cụ Tính Giá Bán & Lợi Nhuận Thực Tế - BáoGiáPro",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "vi",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">BáoGiáPro</span>
+          <span class="brand-sub">Báo giá &amp; VietQR nhanh gọn</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="pro-cta-btn" href="./index.html" style="text-decoration:none;">Mở trình tạo báo giá</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <section class="seo-hero">
+      <h1>Tính Giá Bán &amp; Lợi Nhuận Thực Tế Trước Khi Báo Giá</h1>
+      <p>Rất nhiều shop online và freelancer báo giá theo cảm tính dẫn đến bán càng nhiều càng hụt tiền vì quên phí sàn, phí đóng gói, quảng cáo hoặc chi phí cố định. Dùng ngay 2 bảng tính miễn phí bên dưới.</p>
+      <div class="seo-cta-row">
+        <a class="btn btn-primary" href="./index.html?preset=shop" style="text-decoration:none;">Tạo phiếu bán hàng Shop</a>
+        <a class="btn" href="./index.html?preset=freelancer" style="text-decoration:none;">Tạo báo giá Freelancer</a>
+      </div>
+    </section>
+
+    <div class="tool-grid">
+      <!-- Shop Online Calculator -->
+      <section class="seo-card" style="margin-bottom:0;">
+        <h2>1. Shop Online (Shopee / TikTok / Bán lẻ)</h2>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="s-cost">Giá vốn nhập hàng (₫)</label>
+            <input type="number" id="s-cost" class="mono" value="120000" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="s-price">Giá bán dự kiến (₫)</label>
+            <input type="number" id="s-price" class="mono" value="250000" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="s-fee">Phí sàn / thanh toán (%)</label>
+            <input type="number" id="s-fee" class="mono" value="12" min="0" max="90" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="s-pack">Đóng gói + ship shop chịu (₫)</label>
+            <input type="number" id="s-pack" class="mono" value="15000" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="s-ads">Chi phí quảng cáo / đơn (₫)</label>
+            <input type="number" id="s-ads" class="mono" value="35000" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="s-target-margin">Biên lãi mục tiêu (%)</label>
+            <input type="number" id="s-target-margin" class="mono" value="25" min="1" max="85" step="1" />
+          </div>
+        </div>
+
+        <div id="s-alert" style="display:none; padding:10px 12px; border-radius:8px; background:var(--danger-soft); border:1px solid #fecaca; color:var(--danger); font-size:0.85rem; font-weight:600; margin-bottom:10px;"></div>
+
+        <div style="border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+          <div class="doc-total-row"><span>Phí sàn / thanh toán</span><span class="mono" id="s-fee-out">30.000 ₫</span></div>
+          <div class="doc-total-row"><span>Tổng chi phí / đơn</span><span class="mono" id="s-total-cost">200.000 ₫</span></div>
+          <div class="doc-total-row"><span>Biên lợi nhuận ròng</span><span class="mono" id="s-margin-out">20,0%</span></div>
+          <div class="doc-grand-row"><span>Lợi nhuận ròng / đơn</span><span class="mono" id="s-profit-out">50.000 ₫</span></div>
+        </div>
+
+        <div class="tool-result-box">
+          <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Giá bán tối thiểu để đạt biên lãi mục tiêu:</div>
+          <div class="tool-words-out mono" id="s-min-price-out">269.000 ₫</div>
+        </div>
+        <a class="btn btn-sm btn-soft" href="./index.html?preset=shop" style="margin-top:12px; text-decoration:none; width:100%;">Tạo phiếu bán hàng VietQR với mức giá này</a>
+      </section>
+
+      <!-- Freelancer Calculator -->
+      <section class="seo-card" style="margin-bottom:0;">
+        <h2>2. Freelancer / Dịch vụ dự án</h2>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field col-span-2">
+            <label for="f-income">Thu nhập mục tiêu / tháng (₫)</label>
+            <input type="number" id="f-income" class="mono" value="25000000" min="0" step="500000" />
+          </div>
+          <div class="field">
+            <label for="f-hours">Giờ làm tính phí / tuần</label>
+            <input type="number" id="f-hours" class="mono" value="25" min="1" max="80" step="1" />
+          </div>
+          <div class="field">
+            <label for="f-expense">Chi phí cố định / tháng (₫)</label>
+            <input type="number" id="f-expense" class="mono" value="3000000" min="0" step="100000" />
+          </div>
+          <div class="field col-span-2">
+            <label for="f-buffer">Dự phòng rủi ro, sửa đổi &amp; thuế (%)</label>
+            <input type="number" id="f-buffer" class="mono" value="20" min="0" max="100" step="1" />
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:12px;">
+          <div class="doc-total-row"><span>Số giờ tính phí / tháng (4 tuần)</span><span class="mono" id="f-month-hours">100 giờ</span></div>
+          <div class="doc-total-row"><span>Dự án nhỏ (10 giờ)</span><span class="mono" id="f-p10">3.360.000 ₫</span></div>
+          <div class="doc-total-row"><span>Dự án vừa (20 giờ)</span><span class="mono" id="f-p20">6.720.000 ₫</span></div>
+          <div class="doc-total-row"><span>Dự án lớn (40 giờ)</span><span class="mono" id="f-p40">13.440.000 ₫</span></div>
+          <div class="doc-grand-row"><span>Đơn giá giờ chuẩn gợi ý</span><span class="mono" id="f-rate-out">336.000 ₫/giờ</span></div>
+        </div>
+
+        <div class="tool-result-box">
+          <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Mẹo chốt đơn không bị ép giá:</div>
+          <div style="font-size:0.86rem; color:var(--text-primary); margin-top:4px; line-height:1.5;">
+            Luôn chia dự án thành 2–3 hạng mục rõ ràng trên báo giá kèm điều khoản cọc 50% và gắn mã VietQR để khách chuyển cọc ngay.
+          </div>
+        </div>
+        <a class="btn btn-sm btn-primary" href="./index.html?preset=freelancer" style="margin-top:12px; text-decoration:none; width:100%;">Tạo báo giá ngay trên BáoGiáPro</a>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-seo-links">
+        <strong>Mẫu &amp; Tiện ích:</strong>
+        <a href="./index.html">Trình tạo BáoGiáPro</a>
+        <a href="./mau-bao-gia-dich-vu.html">Mẫu báo giá dịch vụ</a>
+        <a href="./phieu-ban-hang-shop-online.html">Phiếu bán hàng Shop Online</a>
+        <a href="./de-nghi-thanh-toan.html">Mẫu đề nghị thanh toán</a>
+        <a href="./doc-so-tien-bang-chu.html">Đọc số tiền &amp; Tính VAT</a>
+        <a href="./dich-vu-thiet-ke-rieng.html">Dịch vụ thiết kế riêng</a>
+        <a href="./ho-tro-hau-mai.html">Hỗ trợ &amp; Bảo hành</a>
+      </div>
+      <div class="legal-note">
+        <strong>Lưu ý pháp lý:</strong> Công cụ chỉ hỗ trợ tính toán tham khảo nội bộ để lên chiến lược giá hợp lý.
+      </div>
+      <div>
+        <span>Hỗ trợ: <a href="https://zalo.me/0965918385" target="_blank" rel="noopener"><strong class="mono">Zalo 0965 918 385</strong></a> · <a href="mailto:chauvanvy4477@gmail.com">chauvanvy4477@gmail.com</a></span>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { formatVnd } from "./vn-utils.js";
+
+    function calcShop() {
+      const cost = Math.max(0, Number(document.getElementById("s-cost").value) || 0);
+      const price = Math.max(0, Number(document.getElementById("s-price").value) || 0);
+      const feePct = Math.max(0, Math.min(95, Number(document.getElementById("s-fee").value) || 0));
+      const pack = Math.max(0, Number(document.getElementById("s-pack").value) || 0);
+      const ads = Math.max(0, Number(document.getElementById("s-ads").value) || 0);
+      const targetMargin = Math.max(1, Math.min(90, Number(document.getElementById("s-target-margin").value) || 20));
+
+      const feeVal = Math.round((price * feePct) / 100);
+      const totalCost = cost + feeVal + pack + ads;
+      const profit = price - totalCost;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+
+      const fixedUnitCost = cost + pack + ads;
+      const denom = 1 - (feePct + targetMargin) / 100;
+      const minPrice = denom > 0 ? Math.ceil(fixedUnitCost / denom / 1000) * 1000 : 0;
+
+      document.getElementById("s-fee-out").textContent = formatVnd(feeVal);
+      document.getElementById("s-total-cost").textContent = formatVnd(totalCost);
+      document.getElementById("s-profit-out").textContent = formatVnd(profit);
+      document.getElementById("s-margin-out").textContent = `${margin.toFixed(1).replace(".", ",")}%`;
+      document.getElementById("s-min-price-out").textContent = denom > 0 ? formatVnd(minPrice) : "Không khả thi (>100%)";
+
+      const alertEl = document.getElementById("s-alert");
+      if (profit < 0) {
+        alertEl.style.display = "block";
+        alertEl.textContent = `Cảnh báo: Bạn đang lỗ ${formatVnd(Math.abs(profit))}/đơn! Hãy tăng giá bán hoặc giảm chi phí quảng cáo.`;
+      } else if (margin < 10) {
+        alertEl.style.display = "block";
+        alertEl.textContent = `Lưu ý: Biên lợi nhuận khá mỏng (${margin.toFixed(1).replace(".", ",")}%). Dễ hụt vốn nếu phát sinh hoàn hàng.`;
+      } else {
+        alertEl.style.display = "none";
+      }
+    }
+
+    function calcFreelancer() {
+      const income = Math.max(0, Number(document.getElementById("f-income").value) || 0);
+      const hoursPerWeek = Math.max(1, Number(document.getElementById("f-hours").value) || 1);
+      const expense = Math.max(0, Number(document.getElementById("f-expense").value) || 0);
+      const bufferPct = Math.max(0, Number(document.getElementById("f-buffer").value) || 0);
+
+      const monthHours = hoursPerWeek * 4;
+      const rawNeed = (income + expense) * (1 + bufferPct / 100);
+      const rate = Math.ceil(rawNeed / monthHours / 1000) * 1000;
+
+      document.getElementById("f-month-hours").textContent = `${monthHours} giờ`;
+      document.getElementById("f-rate-out").textContent = `${formatVnd(rate)}/giờ`;
+      document.getElementById("f-p10").textContent = formatVnd(rate * 10);
+      document.getElementById("f-p20").textContent = formatVnd(rate * 20);
+      document.getElementById("f-p40").textContent = formatVnd(rate * 40);
+    }
+
+    ["s-cost", "s-price", "s-fee", "s-pack", "s-ads", "s-target-margin"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcShop);
+    });
+    ["f-income", "f-hours", "f-expense", "f-buffer"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcFreelancer);
+    });
+
+    calcShop();
+    calcFreelancer();
+  </script>
+</body>
+</html>
