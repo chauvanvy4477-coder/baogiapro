@@ -1612,9 +1612,141 @@ a:hover {
   flex-wrap: wrap;
 }
 
+.footer-seo-links {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-bottom: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+
+.footer-seo-links strong {
+  color: var(--text-secondary);
+}
+
+.preset-select {
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.preset-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
 .legal-note {
   max-width: 760px;
   line-height: 1.55;
+}
+
+/* SEO Landing & Mini-Tool Pages */
+.seo-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 26px 20px 52px;
+}
+
+.seo-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+
+.seo-hero h1 {
+  margin: 0 0 10px;
+  font-size: 1.78rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.seo-hero p {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.seo-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.seo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.seo-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.seo-card p,
+.seo-card li {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.seo-card ul,
+.seo-card ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.tool-result-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.tool-words-out {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+@media (max-width: 780px) {
+  .tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seo-hero {
+    padding: 20px 18px;
+  }
+  .seo-hero h1 {
+    font-size: 1.38rem;
+  }
 }
 
 /* Modal */

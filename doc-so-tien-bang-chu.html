@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đọc Số Tiền Bằng Chữ Tiếng Việt, Tính VAT 8% 10% &amp; Tạo VietQR Nhanh — BáoGiáPro</title>
+  <meta name="description" content="Công cụ online miễn phí chuyển đổi số tiền VNĐ thành chữ tiếng Việt chuẩn kế toán, tính thuế GTGT (VAT 5%, 8%, 10%) xuôi/ngược và tạo mã VietQR nhanh." />
+  <meta property="og:title" content="Đọc Số Tiền Bằng Chữ Tiếng Việt &amp; Tính VAT 8% / 10%" />
+  <meta property="og:description" content="Nhập số tiền để đọc ngay thành chữ chuẩn kế toán, tính xuôi/ngược thuế VAT và tạo mã VietQR tức thì." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chauvanvy4477-coder.github.io/baogiapro/doc-so-tien-bang-chu.html" />
+  <meta property="og:image" content="https://chauvanvy4477-coder.github.io/baogiapro/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://chauvanvy4477-coder.github.io/baogiapro/doc-so-tien-bang-chu.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230F766E'/%3E%3Cpath d='M10 9h16v18H10z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14 14h8M14 18h8M14 22h5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Công cụ Đọc số tiền bằng chữ & Tính VAT - BáoGiáPro",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "vi",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">BáoGiáPro</span>
+          <span class="brand-sub">Báo giá &amp; VietQR nhanh gọn</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="pro-cta-btn" href="./index.html" style="text-decoration:none;">Mở trình tạo báo giá</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <section class="seo-hero">
+      <h1>Đọc Số Tiền Bằng Chữ Tiếng Việt &amp; Tính Thuế VAT Nhanh</h1>
+      <p>Nhập con số bất kỳ để chuyển ngay thành chữ tiếng Việt chuẩn kế toán (hỗ trợ đến hàng nghìn tỷ), tính xuôi/ngược thuế GTGT (5%, 8%, 10%) và tạo mã VietQR gửi khách miễn phí.</p>
+      <div class="seo-cta-row">
+        <a class="btn btn-primary" href="./index.html" style="text-decoration:none;">Lập báo giá / phiếu bán hàng đầy đủ</a>
+      </div>
+    </section>
+
+    <div class="tool-grid">
+      <!-- Tool 1: Words + VAT -->
+      <section class="seo-card" style="margin-bottom:0;">
+        <h2>1. Đọc số tiền &amp; Tính VAT</h2>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="calc-amount">Nhập số tiền (VNĐ)</label>
+          <input type="number" id="calc-amount" class="mono" value="12500000" min="0" step="1000" />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="calc-vat-rate">Thuế suất VAT</label>
+            <select id="calc-vat-rate">
+              <option value="0">0% (Không VAT)</option>
+              <option value="5">5%</option>
+              <option value="8" selected>8%</option>
+              <option value="10">10%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-mode">Cách tính</label>
+            <select id="calc-mode">
+              <option value="add">Chưa VAT → Cộng thêm</option>
+              <option value="extract">Gồm VAT → Tách ngược</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tool-result-box">
+          <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Tổng bằng chữ (chuẩn kế toán):</div>
+          <div class="tool-words-out" id="calc-words-out">Mười ba triệu năm trăm nghìn đồng chẵn</div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs btn-primary" id="btn-copy-words">Copy dòng chữ</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+          <div class="doc-total-row"><span>Giá trước VAT</span><span class="mono" id="calc-net">12.500.000 ₫</span></div>
+          <div class="doc-total-row"><span>Tiền thuế VAT</span><span class="mono" id="calc-vat">1.000.000 ₫</span></div>
+          <div class="doc-grand-row"><span>Tổng thanh toán</span><span class="mono" id="calc-gross">13.500.000 ₫</span></div>
+        </div>
+      </section>
+
+      <!-- Tool 2: Quick VietQR -->
+      <section class="seo-card" style="margin-bottom:0;">
+        <h2>2. Tạo mã VietQR nhanh</h2>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="qr-bank">Ngân hàng nhận</label>
+          <select id="qr-bank"></select>
+        </div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="qr-acc">Số tài khoản</label>
+            <input type="text" id="qr-acc" class="mono" placeholder="Ví dụ: 0901234567" />
+          </div>
+          <div class="field">
+            <label for="qr-name">Tên chủ TK (không dấu)</label>
+            <input type="text" id="qr-name" placeholder="NGUYEN VAN A" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="qr-note">Nội dung chuyển khoản</label>
+          <input type="text" id="qr-note" placeholder="Thanh toan don hang" />
+        </div>
+        <div class="pay-box" id="quick-qr-out">
+          <div style="font-size:0.86rem; color:var(--text-muted); padding:26px 10px;">Nhập số tài khoản ở trên để hiển thị mã VietQR đúng số tiền <strong class="mono" id="qr-amount-preview">13.500.000 ₫</strong>.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <div class="footer-seo-links">
+        <strong>Mẫu &amp; Tiện ích:</strong>
+        <a href="./index.html">Trình tạo BáoGiáPro</a>
+        <a href="./mau-bao-gia-dich-vu.html">Mẫu báo giá dịch vụ</a>
+        <a href="./phieu-ban-hang-shop-online.html">Phiếu bán hàng Shop Online</a>
+        <a href="./de-nghi-thanh-toan.html">Mẫu đề nghị thanh toán</a>
+      </div>
+      <div class="legal-note">
+        <strong>Lưu ý pháp lý:</strong> Công cụ hỗ trợ tính toán tham khảo nội bộ; mọi giao dịch VietQR được chuyển trực tiếp giữa hai tài khoản ngân hàng.
+      </div>
+      <div>
+        <span>Hỗ trợ: <a href="https://zalo.me/0965918385" target="_blank" rel="noopener"><strong class="mono">Zalo 0965 918 385</strong></a> · <a href="mailto:chauvanvy4477@gmail.com">chauvanvy4477@gmail.com</a></span>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { VIETNAM_BANKS } from "./banks.js";
+    import { formatVnd, numberToVietnameseWords, buildVietQrUrl, escapeHtml } from "./vn-utils.js";
+
+    const bankSel = document.getElementById("qr-bank");
+    bankSel.innerHTML = VIETNAM_BANKS.map(
+      (b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.shortName)} — ${escapeHtml(b.name)}</option>`
+    ).join("");
+    bankSel.value = "MB";
+
+    function toast(msg) {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast success";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function update() {
+      const inputVal = Math.max(0, Number(document.getElementById("calc-amount").value) || 0);
+      const rate = Number(document.getElementById("calc-vat-rate").value) || 0;
+      const mode = document.getElementById("calc-mode").value;
+
+      let net = 0, vat = 0, gross = 0;
+      if (mode === "add") {
+        net = Math.round(inputVal);
+        vat = Math.round((net * rate) / 100);
+        gross = net + vat;
+      } else {
+        gross = Math.round(inputVal);
+        net = Math.round(gross / (1 + rate / 100));
+        vat = gross - net;
+      }
+
+      document.getElementById("calc-net").textContent = formatVnd(net);
+      document.getElementById("calc-vat").textContent = formatVnd(vat);
+      document.getElementById("calc-gross").textContent = formatVnd(gross);
+      document.getElementById("calc-words-out").textContent = numberToVietnameseWords(gross);
+
+      const acc = document.getElementById("qr-acc").value.trim();
+      const bankId = document.getElementById("qr-bank").value;
+      const name = document.getElementById("qr-name").value.trim();
+      const note = document.getElementById("qr-note").value.trim() || "Thanh toan";
+      const out = document.getElementById("quick-qr-out");
+
+      if (!acc) {
+        out.innerHTML = `<div style="font-size:0.86rem; color:var(--text-muted); padding:26px 10px;">Nhập số tài khoản ở trên để hiển thị mã VietQR đúng số tiền <strong class="mono">${formatVnd(gross)}</strong>.</div>`;
+        return;
+      }
+
+      const url = buildVietQrUrl({ bankId, accountNo: acc, accountName: name, amount: gross, addInfo: note });
+      out.innerHTML = `
+        <img class="pay-qr-img" src="${escapeHtml(url)}" alt="Mã VietQR nhanh" />
+        <div style="font-size:0.82rem; color:var(--text-secondary);">Số tiền trong mã: <strong class="mono">${formatVnd(gross)}</strong></div>
+      `;
+    }
+
+    ["calc-amount", "calc-vat-rate", "calc-mode", "qr-bank", "qr-acc", "qr-name", "qr-note"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", update);
+      document.getElementById(id).addEventListener("change", update);
+    });
+
+    document.getElementById("btn-copy-words").addEventListener("click", async () => {
+      const txt = document.getElementById("calc-words-out").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast("Đã copy dòng chữ đọc số tiền!");
+      } catch {
+        toast("Không thể tự copy trên trình duyệt này.");
+      }
+    });
+
+    update();
+  </script>
+</body>
+</html>

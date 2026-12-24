@@ -116,6 +116,119 @@ function createSampleDoc(seller) {
   };
 }
 
+function createPresetDoc(presetKey, seller) {
+  const issueDate = todayIso();
+  const basePayment = state?.defaultPayment || {
+    showQr: true,
+    bankId: "MB",
+    accountNo: "",
+    accountName: "NGUYEN MINH AN",
+    note: "",
+  };
+
+  if (presetKey === "shop") {
+    return {
+      id: null,
+      type: "receipt",
+      number: generateDocNumber("receipt"),
+      date: issueDate,
+      dueDate: addDaysIso(issueDate, 2),
+      status: "sent",
+      subject: "Đơn hàng Online giao nhanh toàn quốc",
+      template: isProActive() ? "retail" : "standard",
+      accentColor: "#0F766E",
+      seller: { ...seller },
+      customer: {
+        name: "Chị Lan Anh (Khách Zalo)",
+        phone: "0988 123 456",
+        email: "",
+        address: "Phường Láng Hạ, Đống Đa, Hà Nội",
+        taxCode: "",
+      },
+      items: [
+        { id: uid("it"), name: "Áo sơ mi linen tay lỡ màu kem (Size M)", unit: "Cái", qty: 2, price: 320000 },
+        { id: uid("it"), name: "Túi tote vải canvas thêu logo", unit: "Chiếc", qty: 1, price: 185000 },
+        { id: uid("it"), name: "Phí giao hàng tiêu chuẩn nội thành", unit: "Chuyến", qty: 1, price: 30000 },
+      ],
+      discountType: "amount",
+      discountValue: 35000,
+      taxRate: 0,
+      depositPaid: 0,
+      notes: "• Vui lòng kiểm tra hàng khi nhận.\n• Hỗ trợ đổi size trong 7 ngày kể từ ngày nhận hàng (còn nguyên tem mác).",
+      payment: { ...basePayment, note: "" },
+    };
+  }
+
+  if (presetKey === "service") {
+    return {
+      id: null,
+      type: "receipt",
+      number: generateDocNumber("receipt"),
+      date: issueDate,
+      dueDate: addDaysIso(issueDate, 7),
+      status: "sent",
+      subject: "Bảo trì & sửa chữa thiết bị điện lạnh tại nhà",
+      template: "standard",
+      accentColor: "#0F766E",
+      seller: { ...seller },
+      customer: {
+        name: "Anh Hoàng Nam",
+        phone: "0903 789 456",
+        email: "",
+        address: "Quận Bình Thạnh, TP. Hồ Chí Minh",
+        taxCode: "",
+      },
+      items: [
+        { id: uid("it"), name: "Vệ sinh bảo dưỡng máy lạnh treo tường 1.5HP", unit: "Máy", qty: 2, price: 180000 },
+        { id: uid("it"), name: "Nạp bổ sung gas R32 (đồng hồ đo tiêu chuẩn)", unit: "Lần", qty: 1, price: 350000 },
+        { id: uid("it"), name: "Thay tụ điện khởi động quạt dàn nóng (bảo hành 6 tháng)", unit: "Cái", qty: 1, price: 240000 },
+      ],
+      discountType: "percent",
+      discountValue: 0,
+      taxRate: 0,
+      depositPaid: 0,
+      notes: "• Bảo hành kỹ thuật 6 tháng cho linh kiện thay thế.\n• Quý khách có thể quét mã VietQR để thanh toán trực tiếp cho kỹ thuật viên.",
+      payment: { ...basePayment, note: "" },
+    };
+  }
+
+  if (presetKey === "payment_request") {
+    return {
+      id: null,
+      type: "payment_request",
+      number: generateDocNumber("payment_request"),
+      date: issueDate,
+      dueDate: addDaysIso(issueDate, 5),
+      status: "sent",
+      subject: "Đề nghị thanh toán đợt nghiệm thu hợp đồng dịch vụ",
+      template: isProActive() ? "corporate" : "standard",
+      accentColor: "#0F766E",
+      seller: { ...seller },
+      customer: {
+        name: "Công ty Cổ phần Thương mại Đông Nam",
+        phone: "0918 654 321",
+        email: "ketoan@dongnam.vn",
+        address: "Quận 1, TP. Hồ Chí Minh",
+        taxCode: "0312345678",
+      },
+      items: [
+        { id: uid("it"), name: "Triển khai chiến dịch nội dung & hình ảnh tháng 12", unit: "Tháng", qty: 1, price: 8500000 },
+        { id: uid("it"), name: "Chi phí sản xuất video ngắn dọc (Reels / TikTok)", unit: "Video", qty: 4, price: 750000 },
+      ],
+      discountType: "percent",
+      discountValue: 0,
+      taxRate: 0,
+      depositPaid: 3000000,
+      notes: "• Đề nghị thanh toán phần còn lại trong vòng 5 ngày làm việc sau khi nghiệm thu.\n• Vui lòng ghi đúng mã chứng từ trong nội dung chuyển khoản để đối soát nhanh.",
+      payment: { ...basePayment, note: "" },
+    };
+  }
+
+  const sample = createSampleDoc(seller);
+  sample.payment = { ...basePayment, note: "" };
+  return sample;
+}
+
 function createEmptyDoc(seller) {
   const issueDate = todayIso();
   const basePayment = state?.defaultPayment || {
@@ -974,7 +1087,11 @@ function renderProPaymentBox() {
         cfg.zaloPhone || cfg.supportEmail
           ? `<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-strong); font-size:0.81rem; text-align:left; line-height:1.55;">
               <div style="font-weight:600; margin-bottom:2px;">Gửi biên lai để nhận mã kích hoạt Pro:</div>
-              ${cfg.zaloPhone ? `<div>Zalo: <strong class="mono">${escapeHtml(cfg.zaloPhone)}</strong></div>` : ""}
+              ${
+                cfg.zaloPhone
+                  ? `<a class="btn btn-sm btn-primary" style="width:100%; margin:6px 0 8px; text-decoration:none;" href="https://zalo.me/${encodeURIComponent(cfg.zaloPhone.replace(/\D/g, ""))}" target="_blank" rel="noopener">Mở Zalo gửi biên lai (${escapeHtml(cfg.zaloPhone)})</a>`
+                  : ""
+              }
               ${
                 cfg.supportEmail
                   ? `<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:2px;">
@@ -1321,17 +1438,22 @@ function bindEvents() {
   document.getElementById("btn-save-doc").addEventListener("click", saveCurrentDoc);
   document.getElementById("btn-export-pdf").addEventListener("click", handleExportPdf);
   document.getElementById("btn-export-png").addEventListener("click", handleExportPng);
+  document.getElementById("btn-copy-zalo").addEventListener("click", handleCopyZaloSummary);
   document.getElementById("btn-new-doc").addEventListener("click", () => {
     state.currentDoc = createEmptyDoc(state.defaultSeller);
     persistState();
     syncFormFromDoc();
     showToast("Đã tạo chứng từ trắng mới!", "info");
   });
-  document.getElementById("btn-load-sample").addEventListener("click", () => {
-    state.currentDoc = createSampleDoc(state.defaultSeller);
+  document.getElementById("preset-select").addEventListener("change", (e) => {
+    const key = e.target.value;
+    if (!key) return;
+    state.currentDoc = createPresetDoc(key, state.defaultSeller);
     persistState();
     syncFormFromDoc();
-    showToast("Đã nạp dữ liệu mẫu báo giá!", "info");
+    const label = e.target.options[e.target.selectedIndex]?.text || "mẫu";
+    showToast(`Đã nạp mẫu: ${label}`, "success");
+    e.target.value = "";
   });
 
   // Mobile floating preview button
@@ -1620,9 +1742,71 @@ function bindEvents() {
   window.addEventListener("resize", updatePreviewScale);
 }
 
+async function handleCopyZaloSummary() {
+  const d = state.currentDoc;
+  const totals = computeTotals(d);
+  const docTypeLabel = DOC_TYPE_LABELS[d.type] || "Báo giá";
+  const bankObj = findBankById(d.payment.bankId);
+  const effectiveAmount = totals.deposit > 0 ? totals.balanceDue : totals.grandTotal;
+  const qrNote = sanitizeTransferNote(d.payment.note || d.number || docTypeLabel);
+
+  const lines = [
+    `${docTypeLabel.toUpperCase()} — ${d.number || ""}`,
+    d.seller.name ? `Từ: ${d.seller.name}` : "",
+    d.customer.name ? `Kính gửi: ${d.customer.name}` : "",
+    d.subject ? `Nội dung: ${d.subject}` : "",
+    "",
+    "Chi tiết:",
+    ...(d.items || [])
+      .filter((it) => it.name || Number(it.price) > 0)
+      .map((it, idx) => {
+        const lineTotal = Math.max(0, Number(it.qty) || 0) * Math.max(0, Number(it.price) || 0);
+        return `${idx + 1}. ${it.name || "Hạng mục"} (${it.qty} ${it.unit || "Gói"}) — ${formatVnd(lineTotal)}`;
+      }),
+    "",
+    totals.discount > 0 ? `Chiết khấu: -${formatVnd(totals.discount)}` : "",
+    totals.taxRate > 0 ? `VAT (${totals.taxRate}%): +${formatVnd(totals.tax)}` : "",
+    totals.deposit > 0 ? `Tổng cộng: ${formatVnd(totals.grandTotal)}\nĐã đặt cọc: -${formatVnd(totals.deposit)}` : "",
+    `${totals.deposit > 0 ? "Còn lại cần thanh toán" : "Tổng thanh toán"}: ${formatVnd(effectiveAmount)}`,
+    `Bằng chữ: ${numberToVietnameseWords(effectiveAmount)}`,
+  ];
+
+  if (d.payment.bankId && d.payment.accountNo?.trim()) {
+    lines.push(
+      "",
+      `Thông tin chuyển khoản:`,
+      `• Ngân hàng: ${bankObj ? bankObj.shortName : d.payment.bankId}`,
+      `• Số TK: ${d.payment.accountNo.trim()}`,
+      d.payment.accountName ? `• Chủ TK: ${d.payment.accountName.toUpperCase()}` : "",
+      `• Nội dung CK: ${qrNote}`
+    );
+  }
+
+  if (!isProActive()) {
+    lines.push(
+      "",
+      `— Tạo nhanh bằng BáoGiáPro (miễn phí): ${OWNER_PAYMENT_CONFIG.siteUrl}`
+    );
+  }
+
+  const text = lines.filter((l, i, arr) => l !== "" || (i > 0 && arr[i - 1] !== "")).join("\n").trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Đã copy tin nhắn Zalo! Dán gửi ngay cho khách nhé.", "success");
+  } catch {
+    showToast("Không thể tự động copy, vui lòng thử lại trên trình duyệt HTTPS.", "info");
+  }
+}
+
 /* ---------------- Init ---------------- */
+const urlPreset = new URLSearchParams(window.location.search).get("preset");
+if (["freelancer", "shop", "service", "payment_request"].includes(urlPreset)) {
+  state.currentDoc = createPresetDoc(urlPreset, state.defaultSeller);
+  persistState();
+}
 populateBankSelect();
 bindEvents();
 updateHistoryBadge();
 syncFormFromDoc();
 updateProUI();
+

@@ -10,6 +10,11 @@
   <meta property="og:description" content="Tạo báo giá, phiếu bán hàng chuyên nghiệp có VietQR tự động, xuất PDF A4 hoặc ảnh PNG gửi Zalo trong 30 giây." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chauvanvy4477-coder.github.io/baogiapro/" />
+  <meta property="og:image" content="https://chauvanvy4477-coder.github.io/baogiapro/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://chauvanvy4477-coder.github.io/baogiapro/og-cover.png" />
   <link rel="canonical" href="https://chauvanvy4477-coder.github.io/baogiapro/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230F766E'/%3E%3Cpath d='M10 9h16v18H10z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14 14h8M14 18h8M14 22h5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
 
@@ -369,10 +374,17 @@
               <button type="button" class="btn btn-sm btn-primary" id="btn-save-doc">Lưu chứng từ</button>
               <button type="button" class="btn btn-sm" id="btn-export-pdf">Xuất PDF / In A4</button>
               <button type="button" class="btn btn-sm" id="btn-export-png">Tải ảnh PNG (Zalo)</button>
+              <button type="button" class="btn btn-sm btn-soft" id="btn-copy-zalo">Copy tin nhắn Zalo</button>
             </div>
             <div class="toolbar-group">
               <button type="button" class="btn btn-sm" id="btn-new-doc">Tạo mới</button>
-              <button type="button" class="btn btn-sm" id="btn-load-sample">Nạp mẫu</button>
+              <select id="preset-select" class="preset-select" aria-label="Chọn mẫu ngành nghề">
+                <option value="">Chọn mẫu ngành...</option>
+                <option value="freelancer">Freelancer / Thiết kế</option>
+                <option value="shop">Shop Online / Bán lẻ</option>
+                <option value="service">Thợ sửa chữa / Thi công</option>
+                <option value="payment_request">Đề nghị thanh toán</option>
+              </select>
             </div>
           </div>
 
@@ -591,11 +603,18 @@
     </section>
 
     <footer class="site-footer">
+      <div class="footer-seo-links" aria-label="Công cụ và mẫu biểu liên quan">
+        <strong>Mẫu &amp; Tiện ích:</strong>
+        <a href="./mau-bao-gia-dich-vu.html">Mẫu báo giá dịch vụ</a>
+        <a href="./phieu-ban-hang-shop-online.html">Phiếu bán hàng Shop Online</a>
+        <a href="./de-nghi-thanh-toan.html">Mẫu đề nghị thanh toán</a>
+        <a href="./doc-so-tien-bang-chu.html">Đọc số tiền bằng chữ &amp; Tính VAT</a>
+      </div>
       <div class="legal-note">
         <strong>Lưu ý pháp lý:</strong> BáoGiáPro hỗ trợ tạo Báo giá, Phiếu bán hàng và Đề nghị thanh toán nội bộ, không thay thế Hóa đơn điện tử theo Nghị định 123/2020/NĐ-CP. Mọi giao dịch VietQR được chuyển trực tiếp giữa khách hàng và chủ tài khoản nhận tiền.
       </div>
       <div>
-        <span>Hỗ trợ: Zalo <strong class="mono">0965 918 385</strong> · <a href="mailto:chauvanvy4477@gmail.com">chauvanvy4477@gmail.com</a></span><br />
+        <span>Hỗ trợ: <a href="https://zalo.me/0965918385" target="_blank" rel="noopener"><strong class="mono">Zalo 0965 918 385</strong></a> · <a href="mailto:chauvanvy4477@gmail.com">chauvanvy4477@gmail.com</a></span><br />
         <span>© 2026 BáoGiáPro</span> · <a href="#pricing-section">Bảng giá</a>
       </div>
     </footer>
